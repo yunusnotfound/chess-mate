@@ -2,7 +2,7 @@
 
 ChessMate is a high-performance, web-based chess analyzer and "Versus AI" platform. It allows users to import games via PGN, receive deep engine analysis with Chess.com-style move classifications, and play against various difficulty levels of the Stockfish 16.1 engine directly in the browser.
 
-![ChessMate UI Preview](https://via.placeholder.com/800x450?text=ChessMate+Modern+UI+Preview)
+**🌐 [Live Demo](https://chess-mate-tau.vercel.app/)**
 
 ## 🚀 Features
 
