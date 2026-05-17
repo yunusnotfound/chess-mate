@@ -49,28 +49,13 @@ export function useStockfish() {
   }, []);
 
   useEffect(() => {
-    // Load Stockfish from CDN to bypass GitHub 100MB limit
-    const STOCKFISH_CDN = "https://cdn.jsdelivr.net/npm/stockfish@latest/src/stockfish.js";
-    
-    const initWorker = async () => {
-      try {
-        const response = await fetch(STOCKFISH_CDN);
-        const script = await response.text();
-        const blob = new Blob([script], { type: "application/javascript" });
-        const workerUrl = URL.createObjectURL(blob);
-        
-        const engine = new Worker(workerUrl);
-        engineRef.current = engine;
+    // Local worker loading is more reliable for Vercel
+    const engine = new Worker("/stockfish.js");
+    engineRef.current = engine;
 
-        engine.onmessage = onMessage;
-        engine.postMessage("uci");
-        engine.postMessage("isready");
-      } catch (err) {
-        console.error("Failed to load Stockfish from CDN:", err);
-      }
-    };
-
-    initWorker();
+    engine.onmessage = onMessage;
+    engine.postMessage("uci");
+    engine.postMessage("isready");
 
     return () => {
       if (engineRef.current) engineRef.current.terminate();
